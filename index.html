@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleNest — Elevate Every Day</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blush: #F2A7B0;
+    --rose: #D4526E;
+    --deep: #1A0A10;
+    --champagne: #F5E6D3;
+    --gold: #C9A84C;
+    --ivory: #FDF6F0;
+    --slate: #3D2636;
+    --muted: #9B7E8C;
+    --white: #FFFFFF;
+    --radius: 4px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--deep);
+    overflow-x: hidden;
+  }
+
+  /* ─── ANNOUNCEMENT BAR ─── */
+  .announcement {
+    background: var(--rose);
+    color: white;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    background: var(--ivory);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 60px;
+    border-bottom: 1px solid rgba(212,82,110,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--deep);
+    letter-spacing: 1px;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--rose); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--slate);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--rose); }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .nav-actions a {
+    text-decoration: none;
+    color: var(--slate);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-actions a:hover { color: var(--rose); }
+
+  .cart-btn {
+    background: var(--rose);
+    color: white !important;
+    padding: 10px 22px;
+    border-radius: 2px;
+    font-size: 13px !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .cart-btn:hover { background: var(--deep) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 88vh;
+    overflow: hidden;
+  }
+
+  .hero-content {
+    background: var(--champagne);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 70px;
+    position: relative;
+  }
+
+  .hero-content::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,82,110,0.12), transparent 70%);
+  }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.1;
+    color: var(--deep);
+    margin-bottom: 24px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 420px;
+    margin-bottom: 40px;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--rose);
+    color: white;
+    padding: 16px 36px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: var(--deep);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(212,82,110,0.3);
+  }
+
+  .btn-outline {
+    border: 1.5px solid var(--rose);
+    color: var(--rose);
+    padding: 15px 30px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    background: transparent;
+    border-radius: 2px;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-outline:hover {
+    background: var(--rose);
+    color: white;
+  }
+
+  .hero-trust {
+    display: flex;
+    gap: 30px;
+    margin-top: 48px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(212,82,110,0.2);
+  }
+
+  .trust-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .trust-item strong {
+    font-size: 20px;
+    color: var(--rose);
+    font-family: 'Playfair Display', serif;
+  }
+
+  .trust-item span {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  .hero-visual {
+    background: linear-gradient(135deg, var(--rose) 0%, var(--deep) 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero-mockup {
+    width: 300px;
+    height: 420px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    background: var(--gold);
+    color: var(--deep);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .product-card-preview {
+    width: 100%;
+    height: 200px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+  }
+
+  .preview-title {
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .preview-price {
+    color: var(--blush);
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .preview-price del {
+    font-size: 14px;
+    opacity: 0.6;
+    margin-right: 8px;
+    font-weight: 400;
+  }
+
+  /* ─── MARQUEE STRIP ─── */
+  .marquee-strip {
+    background: var(--deep);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-inner {
+    display: inline-flex;
+    animation: marquee 20s linear infinite;
+  }
+
+  .marquee-item {
+    color: var(--champagne);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 0 40px;
+  }
+
+  .marquee-dot {
+    color: var(--rose);
+    padding: 0 10px;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 80px 60px; }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 3.5vw, 46px);
+    color: var(--deep);
+    line-height: 1.15;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  /* ─── CATEGORIES ─── */
+  .categories {
+    background: var(--white);
+  }
+
+  .categories-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 50px;
+  }
+
+  .see-all {
+    color: var(--rose);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-bottom: 1px solid var(--rose);
+    padding-bottom: 2px;
+    transition: opacity 0.2s;
+  }
+
+  .see-all:hover { opacity: 0.7; }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .cat-card {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    height: 360px;
+    display: flex;
+    align-items: flex-end;
+    transition: transform 0.4s;
+  }
+
+  .cat-card:hover { transform: scale(1.02); }
+
+  .cat-card:nth-child(1) { background: linear-gradient(145deg, #F2A7B0, #D4526E); }
+  .cat-card:nth-child(2) { background: linear-gradient(145deg, #C9A84C, #8B6914); }
+  .cat-card:nth-child(3) { background: linear-gradient(145deg, #8B6EC6, #4A2080); }
+  .cat-card:nth-child(4) { background: linear-gradient(145deg, #6EC6A7, #206845); }
+
+  .cat-emoji {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -65%);
+    font-size: 70px;
+    opacity: 0.3;
+  }
+
+  .cat-label {
+    padding: 24px;
+    width: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+  }
+
+  .cat-label h3 {
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+
+  .cat-label span {
+    color: rgba(255,255,255,0.75);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ─── FEATURED PRODUCTS ─── */
+  .featured { background: var(--ivory); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 50px;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: all 0.35s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(26,10,16,0.12);
+  }
+
+  .product-img {
+    height: 280px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+  }
+
+  .product-img.p1 { background: linear-gradient(135deg, #fde8ed, #f9c0cc); }
+  .product-img.p2 { background: linear-gradient(135deg, #e8f0fd, #c0ccf9); }
+  .product-img.p3 { background: linear-gradient(135deg, #e8fde8, #b8f0b8); }
+  .product-img.p4 { background: linear-gradient(135deg, #fdf0e8, #f9d4c0); }
+  .product-img.p5 { background: linear-gradient(135deg, #f0e8fd, #d4c0f9); }
+  .product-img.p6 { background: linear-gradient(135deg, #fdfde8, #f9f9c0); }
+
+  .badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: var(--rose);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 2px;
+  }
+
+  .badge.new { background: var(--gold); color: var(--deep); }
+  .badge.sold { background: var(--deep); }
+
+  .wishlist-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .product-card:hover .wishlist-btn { opacity: 1; }
+
+  .product-info {
+    padding: 20px;
+  }
+
+  .product-category {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--deep);
+    margin-bottom: 10px;
+  }
+
+  .product-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .stars { color: var(--gold); font-size: 13px; }
+
+  .rating-count {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .product-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .price {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--rose);
+  }
+
+  .old-price {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: line-through;
+    margin-left: 8px;
+  }
+
+  .add-to-cart {
+    background: var(--deep);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .add-to-cart:hover { background: var(--rose); }
+
+  /* ─── BRAND PROMISE ─── */
+  .promise {
+    background: var(--deep);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .promise-item {
+    padding: 50px 40px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+    transition: background 0.3s;
+  }
+
+  .promise-item:last-child { border-right: none; }
+  .promise-item:hover { background: rgba(212,82,110,0.1); }
+
+  .promise-icon { font-size: 36px; margin-bottom: 16px; }
+
+  .promise-item h4 {
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .promise-item p {
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials { background: var(--champagne); }
+
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .testimonials-header .section-title { margin-top: 8px; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .review-card {
+    background: white;
+    padding: 32px;
+    border-radius: 4px;
+    position: relative;
+  }
+
+  .review-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: var(--blush);
+    position: absolute;
+    top: 10px;
+    left: 24px;
+    line-height: 1;
+    opacity: 0.5;
+  }
+
+  .review-text {
+    font-size: 15px;
+    color: var(--slate);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    padding-top: 30px;
+  }
+
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .reviewer-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+  }
+
+  .reviewer-avatar.a1 { background: var(--rose); }
+  .reviewer-avatar.a2 { background: var(--gold); color: var(--deep); }
+  .reviewer-avatar.a3 { background: var(--slate); }
+
+  .reviewer-name {
+    font-weight: 600;
+    color: var(--deep);
+    font-size: 14px;
+  }
+
+  .reviewer-location {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ─── BESTSELLERS BANNER ─── */
+  .bestsellers-banner {
+    background: linear-gradient(135deg, var(--rose), var(--deep));
+    padding: 70px 80px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .bestsellers-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: white;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .bestsellers-banner p {
+    color: rgba(255,255,255,0.7);
+    font-size: 16px;
+  }
+
+  .btn-light {
+    background: white;
+    color: var(--rose);
+    padding: 18px 40px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    white-space: nowrap;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-light:hover {
+    background: var(--gold);
+    color: var(--deep);
+  }
+
+  /* ─── STYLE TIPS BLOG ─── */
+  .blog { background: white; }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 24px;
+    margin-top: 50px;
+  }
+
+  .blog-card {
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+
+  .blog-card:hover { transform: translateY(-4px); }
+
+  .blog-img {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+  }
+
+  .blog-card:nth-child(1) .blog-img {
+    height: 260px;
+    background: linear-gradient(145deg, #fde8f0, #f9c0d4);
+  }
+
+  .blog-card:nth-child(2) .blog-img { background: linear-gradient(145deg, #f0e8fd, #d4c0f9); }
+  .blog-card:nth-child(3) .blog-img { background: linear-gradient(145deg, #e8f0fd, #c0ccf9); }
+
+  .blog-content { padding: 20px; background: var(--ivory); }
+
+  .blog-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .blog-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--deep);
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .blog-meta {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ─── NEWSLETTER ─── */
+  .newsletter {
+    background: var(--champagne);
+    text-align: center;
+    padding: 100px 60px;
+  }
+
+  .newsletter .section-title { margin-bottom: 16px; }
+
+  .newsletter-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 460px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+  }
+
+  .newsletter-form {
+    display: flex;
+    max-width: 480px;
+    margin: 0 auto;
+    gap: 0;
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    padding: 16px 24px;
+    border: 1.5px solid rgba(212,82,110,0.3);
+    border-right: none;
+    border-radius: 2px 0 0 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    background: white;
+    color: var(--deep);
+    outline: none;
+  }
+
+  .newsletter-form input:focus {
+    border-color: var(--rose);
+  }
+
+  .newsletter-form button {
+    background: var(--rose);
+    color: white;
+    padding: 16px 28px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 0 2px 2px 0;
+    transition: background 0.2s;
+  }
+
+  .newsletter-form button:hover { background: var(--deep); }
+
+  .newsletter-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+
+  /* ─── INSTAGRAM STRIP ─── */
+  .instagram { background: white; padding: 60px; }
+
+  .instagram-header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .instagram-handle {
+    color: var(--rose);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .instagram-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+  }
+
+  .insta-item {
+    aspect-ratio: 1;
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    transition: transform 0.3s;
+  }
+
+  .insta-item:nth-child(1) { background: linear-gradient(135deg, #fde8ed, #f9c0cc); }
+  .insta-item:nth-child(2) { background: linear-gradient(135deg, #e8fde8, #b8f0b8); }
+  .insta-item:nth-child(3) { background: linear-gradient(135deg, #fdf0e8, #f9d4c0); }
+  .insta-item:nth-child(4) { background: linear-gradient(135deg, #e8f0fd, #c0ccf9); }
+  .insta-item:nth-child(5) { background: linear-gradient(135deg, #f0e8fd, #d4c0f9); }
+  .insta-item:nth-child(6) { background: linear-gradient(135deg, #fdfde8, #f9f9b8); }
+
+  .insta-item:hover { transform: scale(1.04); }
+
+  .insta-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(26,10,16,0.5);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 22px;
+  }
+
+  .insta-item:hover .insta-overlay { opacity: 1; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--deep);
+    color: rgba(255,255,255,0.6);
+    padding: 70px 60px 30px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 50px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-brand .nav-logo { color: white; font-size: 24px; display: block; margin-bottom: 16px; }
+
+  .footer-brand p {
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 260px;
+    margin-bottom: 24px;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 14px;
+  }
+
+  .social-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+
+  .social-btn:hover { background: var(--rose); }
+
+  .footer-col h5 {
+    color: white;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col li {
+    margin-bottom: 10px;
+  }
+
+  .footer-col a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--blush); }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 28px;
+  }
+
+  .footer-bottom p { font-size: 13px; }
+
+  .payment-icons {
+    display: flex;
+    gap: 10px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .pay-icon {
+    background: rgba(255,255,255,0.08);
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.25s; }
+  .hero-sub { animation-delay: 0.4s; }
+  .hero-cta-row { animation-delay: 0.55s; }
+  .hero-trust { animation-delay: 0.7s; }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement">
+  ✨ Free Shipping on Orders Over $60 &nbsp;|&nbsp; New Arrivals Every Friday &nbsp;|&nbsp; Use Code NEST10 for 10% Off
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo">Style<span>Nest</span></a>
+  <ul class="nav-links">
+    <li><a href="#">New Arrivals</a></li>
+    <li><a href="#">Women</a></li>
+    <li><a href="#">Men</a></li>
+    <li><a href="#">Wellness</a></li>
+    <li><a href="#">Sale</a></li>
+    <li><a href="#">Blog</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#">🔍</a>
+    <a href="#">♡</a>
+    <a href="#" class="cart-btn">Cart (0)</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-content">
+    <span class="hero-eyebrow">Spring / Summer 2026 Collection</span>
+    <h1>Dress the Life You <em>Deserve</em></h1>
+    <p class="hero-sub">Curated fashion and wellness products for the woman who refuses to choose between looking good and feeling great.</p>
+    <div class="hero-cta-row">
+      <a href="#" class="btn-primary">Shop Now</a>
+      <a href="#" class="btn-outline">Explore Lookbook</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">
+        <strong>4,800+</strong>
+        <span>Happy customers</span>
+      </div>
+      <div class="trust-item">
+        <strong>4.9★</strong>
+        <span>Average rating</span>
+      </div>
+      <div class="trust-item">
+        <strong>30-Day</strong>
+        <span>Free returns</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-mockup">
+      <span class="hero-badge">21%<br>OFF</span>
+      <div class="product-card-preview">💧</div>
+      <p class="preview-title">Hydrogen Glow Bottle</p>
+      <p class="preview-price"><del>$113.99</del> $89.99</p>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">Free Shipping Over $60</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Secure Checkout</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">30-Day Returns</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">New Arrivals Weekly</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Quality Guaranteed</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">4,800+ Reviews</span><span class="marquee-dot">✦</span>
+    <!-- repeat for seamless loop -->
+    <span class="marquee-item">Free Shipping Over $60</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Secure Checkout</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">30-Day Returns</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">New Arrivals Weekly</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Quality Guaranteed</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">4,800+ Reviews</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="categories-header">
+    <div>
+      <span class="section-label">Browse by Category</span>
+      <h2 class="section-title">Shop Every <em>Mood</em></h2>
+    </div>
+    <a href="#" class="see-all">View All Categories →</a>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <span class="cat-emoji">👗</span>
+      <div class="cat-label">
+        <h3>Women's Fashion</h3>
+        <span>120+ styles</span>
+      </div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-emoji">👟</span>
+      <div class="cat-label">
+        <h3>Footwear</h3>
+        <span>64 pairs</span>
+      </div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-emoji">💧</span>
+      <div class="cat-label">
+        <h3>Wellness</h3>
+        <span>Hydrogen & more</span>
+      </div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-emoji">💄</span>
+      <div class="cat-label">
+        <h3>Beauty</h3>
+        <span>Skincare & Glam</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:0;">
+    <div>
+      <span class="section-label">This Season's Picks</span>
+      <h2 class="section-title">Bestselling <em>Products</em></h2>
+    </div>
+    <a href="#" class="see-all">Shop All →</a>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img p1">💧<span class="badge">Sale</span><div class="wishlist-btn">♡</div></div>
+      <div class="product-info">
+        <p class="product-category">Wellness</p>
+        <h3 class="product-name">Hydrogen Glow Bottle Pro</h3>
+        <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(214)</span></div>
+        <div class="product-price-row">
+          <div><span class="price">$89.99</span><span class="old-price">$113.99</span></div>
+          <button class="add-to-cart">Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img p2">👜<span class="badge new">New</span><div class="wishlist-btn">♡</div></div>
+      <div class="product-info">
+        <p class="product-category">Accessories</p>
+        <h3 class="product-name">Sculpted Leather Tote</h3>
+        <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(87)</span></div>
+        <div class="product-price-row">
+          <div><span class="price">$59.99</span><span class="old-price">$77.99</span></div>
+          <button class="add-to-cart">Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img p3">💎<span class="badge">Sale</span><div class="wishlist-btn">♡</div></div>
+      <div class="product-info">
+        <p class="product-category">Wellness</p>
+        <h3 class="product-name">Hydrogen Pitcher XL</h3>
+        <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(162)</span></div>
+        <div class="product-price-row">
+          <div><span class="price">$169.99</span><span class="old-price">$187.99</span></div>
+          <button class="add-to-cart">Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img p4">🧣<span class="badge new">New</span><div class="wishlist-btn">♡</div></div>
+      <div class="product-info">
+        <p class="product-category">Women's Fashion</p>
+        <h3 class="product-name">Draped Silk Scarf</h3>
+        <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(44)</span></div>
+        <div class="product-price-row">
+          <div><span class="price">$34.99</span></div>
+          <button class="add-to-cart">Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img p5">✨<div class="wishlist-btn">♡</div></div>
+      <div class="product-info">
+        <p class="product-category">Beauty</p>
+        <h3 class="product-name">Glow Serum Bundle</h3>
+        <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(301)</span></div>
+        <div class="product-price-row">
+          <div><span class="price">$49.99</span><span class="old-price">$65.00</span></div>
+          <button class="add-to-cart">Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img p6">👑<span class="badge">Sale</span><div class="wishlist-btn">♡</div></div>
+      <div class="product-info">
+        <p class="product-category">Accessories</p>
+        <h3 class="product-name">Statement Gold Cuff</h3>
+        <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(58)</span></div>
+        <div class="product-price-row">
+          <div><span class="price">$27.99</span><span class="old-price">$39.99</span></div>
+          <button class="add-to-cart">Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND PROMISE -->
+<div class="promise">
+  <div class="promise-item">
+    <div class="promise-icon">🚚</div>
+    <h4>Free Shipping</h4>
+    <p>On all orders above $60. Delivered in 3–5 business days across the US.</p>
+  </div>
+  <div class="promise-item">
+    <div class="promise-icon">🔄</div>
+    <h4>30-Day Returns</h4>
+    <p>Not in love? Return it hassle-free within 30 days of delivery.</p>
+  </div>
+  <div class="promise-item">
+    <div class="promise-icon">🔒</div>
+    <h4>Secure Payments</h4>
+    <p>All transactions are encrypted and protected with SSL security.</p>
+  </div>
+  <div class="promise-item">
+    <div class="promise-icon">💬</div>
+    <h4>24/7 Support</h4>
+    <p>Real humans ready to help via chat, email, or phone. Always.</p>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-header">
+    <span class="section-label">What Customers Say</span>
+    <h2 class="section-title">Loved by <em>Thousands</em></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <p class="review-text">The hydrogen bottle is genuinely life-changing. I've tried three other brands and nothing compares. The quality is outstanding and delivery was fast. Already ordered one as a gift!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar a1">A</div>
+        <div>
+          <p class="reviewer-name">Amara Johnson</p>
+          <p class="reviewer-location">New York, NY ★★★★★</p>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <p class="review-text">Finally a store that understands my lifestyle! The accessories are elegant without being overpriced, and the wellness section is a real gem. Will be back for sure.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar a2">S</div>
+        <div>
+          <p class="reviewer-name">Sofia Martinez</p>
+          <p class="reviewer-location">Miami, FL ★★★★★</p>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <p class="review-text">Smooth ordering experience, fast shipping, and the product came beautifully packaged. The scarf I ordered is exactly as described. StyleNest has a customer for life!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar a3">C</div>
+        <div>
+          <p class="reviewer-name">Chinwe Obi</p>
+          <p class="reviewer-location">Atlanta, GA ★★★★★</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BESTSELLERS BANNER -->
+<div class="bestsellers-banner">
+  <div>
+    <h2>Up to 21% Off<br>This Week Only</h2>
+    <p>Limited-time deals across our top-rated wellness and fashion picks.</p>
+  </div>
+  <a href="#" class="btn-light">Grab the Deals</a>
+</div>
+
+<!-- BLOG / STYLE TIPS -->
+<section class="blog">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;">
+    <div>
+      <span class="section-label">Style Inspo</span>
+      <h2 class="section-title">From the <em>Nest</em></h2>
+    </div>
+    <a href="#" class="see-all">Read All Posts →</a>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <div class="blog-img">🌸</div>
+      <div class="blog-content">
+        <span class="blog-tag">Wellness</span>
+        <h3 class="blog-title">Why Hydrogen Water Is the Skincare Secret You've Been Missing</h3>
+        <p class="blog-meta">March 20, 2026 · 5 min read</p>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-img">👗</div>
+      <div class="blog-content">
+        <span class="blog-tag">Fashion</span>
+        <h3 class="blog-title">5 Statement Pieces That Work for Every Occasion</h3>
+        <p class="blog-meta">March 14, 2026 · 4 min read</p>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-img">💆‍♀️</div>
+      <div class="blog-content">
+        <span class="blog-tag">Lifestyle</span>
+        <h3 class="blog-title">How to Build a Morning Routine That Radiates Confidence</h3>
+        <p class="blog-meta">March 8, 2026 · 6 min read</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <span class="section-label">Join the Nest</span>
+  <h2 class="section-title">Get 10% Off Your <em>First Order</em></h2>
+  <p class="newsletter-sub">Subscribe for early access to new arrivals, exclusive deals, and weekly style inspiration delivered to your inbox.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="Enter your email address">
+    <button>Subscribe</button>
+  </div>
+  <p class="newsletter-note">No spam, ever. Unsubscribe anytime. We promise. 💕</p>
+</section>
+
+<!-- INSTAGRAM STRIP -->
+<section class="instagram">
+  <div class="instagram-header">
+    <span class="section-label">Follow Our World</span>
+    <h2 class="section-title" style="margin-bottom:6px;">@<em>stylenest</em> on Instagram</h2>
+    <p class="instagram-handle">Tag us to get featured</p>
+  </div>
+  <div class="instagram-grid">
+    <div class="insta-item">🛍️<div class="insta-overlay">📷</div></div>
+    <div class="insta-item">💧<div class="insta-overlay">📷</div></div>
+    <div class="insta-item">👠<div class="insta-overlay">📷</div></div>
+    <div class="insta-item">✨<div class="insta-overlay">📷</div></div>
+    <div class="insta-item">💄<div class="insta-overlay">📷</div></div>
+    <div class="insta-item">🌹<div class="insta-overlay">📷</div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Style<span style="color:var(--blush)">Nest</span></a>
+      <p>A curated destination for fashion, wellness, and lifestyle — built for women who live beautifully.</p>
+      <div class="social-links">
+        <a class="social-btn" href="#">📘</a>
+        <a class="social-btn" href="#">📷</a>
+        <a class="social-btn" href="#">🎵</a>
+        <a class="social-btn" href="#">📌</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Shop</h5>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Women's Fashion</a></li>
+        <li><a href="#">Wellness</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Beauty</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Help</h5>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Track My Order</a></li>
+        <li><a href="#">Returns & Exchanges</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Size Guide</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>About</h5>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Style Blog</a></li>
+        <li><a href="#">Wholesale</a></li>
+        <li><a href="#">Affiliates</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 StyleNest. All rights reserved. Made with ♥ for the modern woman.</p>
+    <div class="payment-icons">
+      <span class="pay-icon">Visa</span>
+      <span class="pay-icon">MC</span>
+      <span class="pay-icon">PayPal</span>
+      <span class="pay-icon">Apple Pay</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
